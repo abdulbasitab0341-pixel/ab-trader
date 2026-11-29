@@ -62,9 +62,10 @@
         <label for="b-prev" data-tri="prev"></label>
         <input id="b-prev" type="number" step="any" inputmode="decimal">
       </div>
-      <div class="field full">
-        <label for="b-paid" data-tri="paid"></label>
-        <input id="b-paid" type="number" min="0" step="any" inputmode="decimal">
+      <div class="field full paybox">
+        <div class="payhead"><span id="lbl-paid" data-tri="paid"></span>
+          <div class="pm"><button type="button" id="pay-minus" aria-label="Remove last payment">−</button><button type="button" id="pay-plus" aria-label="Add payment">+</button></div></div>
+        <div id="pays" role="group" aria-labelledby="lbl-paid"></div>
       </div>
     </div>
 

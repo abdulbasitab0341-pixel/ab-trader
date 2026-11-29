@@ -365,3 +365,17 @@ html[lang=ur] .chips button{font-family:var(--urdu)}
 .footnav a{color:#d6e0d9;text-decoration:none;font-weight:600;padding:6px 2px}
 .footnav a:hover{text-decoration:underline}
 .prod .t{font-size:1.7rem}
+
+/* ---------- Wasool: several payments with dates ---------- */
+.paybox{display:grid;gap:8px}
+.payhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.pm{display:flex;gap:8px}
+.pm button{width:42px;height:42px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:800 1.4rem/1 var(--body);cursor:pointer;display:grid;place-items:center}
+.pm button#pay-plus{background:var(--maize);border-color:var(--maize)}
+.pm button[disabled]{opacity:.35;cursor:default}
+#pays{display:grid;gap:10px}
+.payrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px;border-top:1px dashed rgba(12,51,35,.2)}
+.payrow:first-child{border-top:0;padding-top:0}
+.payrow label .ltr{opacity:.6;font-weight:600}
+.sums small,.sumcard small{font-weight:500;opacity:.7;font-size:.8em;margin-inline-start:4px}
+.sums .pt,.sumcard .pt{font-weight:700;border-top:1px solid rgba(12,51,35,.2);padding-top:4px}

@@ -23,6 +23,9 @@ addStrings({
   freight: ["Freight", "کرایہ", "Kiraya"],
   prev: ["Previous balance", "سابقہ بقایا", "Sabiqa baqaya"],
   paid: ["Received", "وصول", "Wasool"],
+  pamt: ["Amount (Rs)", "رقم (روپے)", "Raqam (Rs)"],
+  pdate: ["Date", "تاریخ", "Tareekh"],
+  ptotal: ["Total received", "کل وصول", "Kul wasool"],
   sub: ["Goods total", "مال کی رقم", "Maal ki raqam"],
   total: ["Total", "کل رقم", "Kul raqam"],
   bal: ["Balance due", "بقایا", "Baqaya"],
@@ -51,9 +54,19 @@ let shop = { ...DEFAULT_SHOP };
 
 /* ---------- bill state ---------- */
 const newRow = (date) => ({ id: "", name: "", date, bags: "", weight: "", wAuto: true, rate: "", mode: "kg" });
-const blankBill = () => { const d = today(); return { date: d, cust: "", type: "cash", rows: [newRow(d)], freight: "", prev: "", paid: "" }; };
+const blankBill = () => { const d = today(); return { date: d, cust: "", type: "cash", rows: [newRow(d)], freight: "", prev: "", pays: [{ amt: "", date: d }] }; };
 let bill = store.get(KEY);
 if (!bill || !Array.isArray(bill.rows) || !bill.rows.length) bill = blankBill();
+// older bills had one "paid" number; turn it into the payments list
+function fixPays(b) {
+  if (!Array.isArray(b.pays)) b.pays = [{ amt: b.paid ?? "", date: b.date }];
+  if (!b.pays.length) b.pays.push({ amt: "", date: b.date });
+  delete b.paid;
+  return b;
+}
+fixPays(bill);
+const paidOf = (b) => (b.pays || []).reduce((a, p) => a + num(p.amt), 0);
+const livePays = () => bill.pays.filter((p) => num(p.amt));
 
 const cat = (id) => items.find((c) => c.id === id);
 const rateFor = (c) => (bill.type === "udhaar" ? num(c.udhaar) || num(c.cash) : num(c.cash));
@@ -66,7 +79,7 @@ const typeKey = () => (bill.type === "udhaar" ? "c_udhaar" : "c_cash");
 function totals() {
   const sub = bill.rows.reduce((a, r) => a + amount(r), 0);
   const total = sub + num(bill.freight) + num(bill.prev);
-  return { sub, total, bal: total - num(bill.paid) };
+  return { sub, total, paid: paidOf(bill), bal: total - paidOf(bill) };
 }
 const save = () => store.set(KEY, bill);
 
@@ -98,15 +111,29 @@ function rowsHTML() {
 }
 function renderRows() { $("#rows").innerHTML = rowsHTML(); }
 
-const FIELDS = { cust: "b-cust", date: "b-date", freight: "b-freight", prev: "b-prev", paid: "b-paid" };
-function fillForm() { for (const k in FIELDS) $("#" + FIELDS[k]).value = bill[k] ?? ""; }
+const FIELDS = { cust: "b-cust", date: "b-date", freight: "b-freight", prev: "b-prev" };
+function renderPays() {
+  $("#pays").innerHTML = bill.pays.map((p, j) => `<div class="payrow">
+    <div class="field"><label for="p-${j}-amt">${tri("pamt")}</label><input id="p-${j}-amt" type="number" min="0" step="any" inputmode="decimal" data-p="${j}" data-pk="amt" value="${esc(p.amt)}"></div>
+    <div class="field"><label for="p-${j}-date">${tri("pdate")}</label><input id="p-${j}-date" type="date" data-p="${j}" data-pk="date" value="${esc(p.date)}"></div>
+  </div>`).join("");
+  $("#pay-minus").disabled = bill.pays.length < 2;
+}
+function fillForm() { fixPays(bill); for (const k in FIELDS) $("#" + FIELDS[k]).value = bill[k] ?? ""; renderPays(); }
 
 function renderSummary() {
   const s = totals();
   const line = (k, v, c = "") => `<div class="${c}"><span>${esc(t(k))}</span><span class="ltr">${rs(v)}</span></div>`;
   $("#sumcard").innerHTML = line("sub", s.sub) + (num(bill.freight) ? line("freight", num(bill.freight)) : "") + (num(bill.prev) ? line("prev", num(bill.prev)) : "") +
-    line("total", s.total, "big") + line("paid", num(bill.paid)) + line("bal", s.bal, "due");
+    line("total", s.total, "big") + payLines(line, s) + line("bal", s.bal, "due");
   $("#dock-amt").textContent = rs(s.bal);
+}
+
+// one "Wasool" line per payment (with its date); a total line when there are several
+function payLines(line, s) {
+  const l = livePays();
+  if (l.length < 2) return line("paid", s.paid) .replace(`<span>${esc(t("paid"))}</span>`, `<span>${esc(t("paid"))}${l[0] && l[0].date ? ` <small class="ltr">${esc(sd(l[0].date))}</small>` : ""}</span>`);
+  return l.map((p) => line("paid", num(p.amt)).replace(`<span>${esc(t("paid"))}</span>`, `<span>${esc(t("paid"))} <small class="ltr">${esc(sd(p.date))}</small></span>`)).join("") + line("ptotal", s.paid, "pt");
 }
 
 /* ---------- the bill (preview) ---------- */
@@ -118,7 +145,7 @@ function slipHTML() {
   <div class="meta"><div><b>${esc(bill.cust || t("customer"))}</b></div><div style="text-align:end"><b class="ltr">${esc(dmy(bill.date))}</b>${tag}</div></div>
   ${rows.length ? `<table><thead><tr><th>${esc(t("item"))}</th><th>${esc(t("bags_s"))}</th><th>${esc(t("weight_s"))}</th><th>${esc(t("rate_s"))}</th><th>${esc(t("amount"))}</th></tr></thead><tbody>${
     rows.map((r) => `<tr><td class="n">${esc(rowName(r))}<small class="ltr">${esc(sd(r.date))}</small></td><td class="ltr">${num(r.bags) ? nf(num(r.bags)) : ""}</td><td class="ltr">${num(r.weight) ? nf(num(r.weight)) : ""}</td><td class="ltr">${nf(num(r.rate))}<small>/${esc(t(unitKey(r.mode)))}</small></td><td class="ltr"><b>${rs(amount(r))}</b></td></tr>`).join("")}</tbody></table>
-  <div class="sums">${line("sub", s.sub)}${num(bill.freight) ? line("freight", num(bill.freight)) : ""}${num(bill.prev) ? line("prev", num(bill.prev)) : ""}${line("total", s.total, "big")}${line("paid", num(bill.paid))}${line("bal", s.bal, "due")}</div>` : `<div class="empty">${esc(t("empty"))}</div>`}
+  <div class="sums">${line("sub", s.sub)}${num(bill.freight) ? line("freight", num(bill.freight)) : ""}${num(bill.prev) ? line("prev", num(bill.prev)) : ""}${line("total", s.total, "big")}${payLines(line, s)}${line("bal", s.bal, "due")}</div>` : `<div class="empty">${esc(t("empty"))}</div>`}
   <footer>${esc(t("thanks"))}</footer>`;
 }
 addStrings({
@@ -143,7 +170,9 @@ function billText() {
   if (num(bill.freight)) L.push(t("freight") + ": " + rs(num(bill.freight)));
   if (num(bill.prev)) L.push(t("prev") + ": " + rs(num(bill.prev)));
   L.push("*" + t("total") + ": " + rs(s.total) + "*");
-  L.push(t("paid") + ": " + rs(num(bill.paid)));
+  const lp = livePays();
+  if (lp.length > 1) { lp.forEach((p) => L.push(t("paid") + " (" + sd(p.date) + "): " + rs(num(p.amt)))); L.push(t("ptotal") + ": " + rs(s.paid)); }
+  else L.push(t("paid") + (lp[0] && lp[0].date ? " (" + sd(lp[0].date) + ")" : "") + ": " + rs(s.paid));
   L.push("*" + t("bal") + ": " + rs(s.bal) + "*");
   L.push("");
   L.push(t("thanks"));
@@ -173,7 +202,7 @@ function renderOut() {
   $$("#btype button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === bill.type)));
   save();
 }
-function renderAll() { renderRows(); renderOut(); renderHistory(); setView(view); }
+function renderAll() { renderRows(); renderPays(); renderOut(); renderHistory(); setView(view); }
 
 let view = "entry";
 function setView(v) {
@@ -207,9 +236,13 @@ $("#entry").addEventListener("input", (e) => {
       const was = r.mode; r.mode = el.value;
       if (was === "pc" || r.mode === "pc") { renderRows(); }
     } else r[k] = el.value;
+  } else if (el.dataset.p !== undefined) {
+    const p = bill.pays[+el.dataset.p]; if (!p) return;
+    p[el.dataset.pk] = el.value;
   } else if (el.id === "b-date") {
     const old = bill.date; bill.date = el.value;
     bill.rows.forEach((r, i) => { if (r.date === old) { r.date = bill.date; const d = $(`#r-${i}-date`); if (d) d.value = bill.date; } });
+    bill.pays.forEach((p, j) => { if (p.date === old) { p.date = bill.date; const d = $(`#p-${j}-date`); if (d) d.value = bill.date; } });
   } else {
     const f = Object.keys(FIELDS).find((f) => FIELDS[f] === el.id);
     if (!f) return;
@@ -223,6 +256,14 @@ $("#rows").addEventListener("click", (e) => {
   bill.rows.splice(+b.dataset.rm, 1);
   if (!bill.rows.length) bill.rows.push(newRow(bill.date));
   renderRows(); renderOut();
+});
+$("#pay-plus").addEventListener("click", () => {
+  bill.pays.push({ amt: "", date: today() }); renderPays(); renderOut();
+  $(`#p-${bill.pays.length - 1}-amt`).focus();
+});
+$("#pay-minus").addEventListener("click", () => {
+  if (bill.pays.length < 2) return;
+  bill.pays.pop(); renderPays(); renderOut();
 });
 $("#add").addEventListener("click", () => {
   bill.rows.push(newRow(bill.date)); renderRows(); renderOut();
@@ -246,7 +287,7 @@ $("#dock-btn").addEventListener("click", () => { setView(view === "entry" ? "pre
 $("#hist").addEventListener("click", (e) => {
   const h = store.get(HKEY) || [];
   const o = e.target.closest("[data-open]"), d = e.target.closest("[data-hdel]");
-  if (o) { const e2 = h.splice(+o.dataset.open, 1)[0]; if (live().length) h.unshift({ at: Date.now(), bill }); store.set(HKEY, h); bill = e2.bill; fillForm(); renderAll(); setView("preview"); window.scrollTo(0, 0); }
+  if (o) { const e2 = h.splice(+o.dataset.open, 1)[0]; if (live().length) h.unshift({ at: Date.now(), bill }); store.set(HKEY, h); bill = fixPays(e2.bill); fillForm(); renderAll(); setView("preview"); window.scrollTo(0, 0); }
   if (d) { h.splice(+d.dataset.hdel, 1); store.set(HKEY, h); renderHistory(); }
 });
 
@@ -270,7 +311,11 @@ async function drawBill() {
   const sums = [["sub", s.sub]];
   if (num(bill.freight)) sums.push(["freight", num(bill.freight)]);
   if (num(bill.prev)) sums.push(["prev", num(bill.prev)]);
-  sums.push(["total", s.total, 1], ["paid", num(bill.paid)], ["bal", s.bal, 2]);
+  sums.push(["total", s.total, 1]);
+  const lp = livePays();
+  if (lp.length > 1) { lp.forEach((p) => sums.push(["paid", num(p.amt), 0, sd(p.date)])); sums.push(["ptotal", s.paid]); }
+  else sums.push(["paid", s.paid, 0, lp[0] ? sd(lp[0].date) : ""]);
+  sums.push(["bal", s.bal, 2]);
   const H = 135 + 100 + 44 + rows.length * rh + 24 + sums.length * rh + 90;
   const c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2;
   const x = c.getContext("2d"); x.scale(2, 2); x.textBaseline = "middle";
@@ -305,11 +350,12 @@ async function drawBill() {
     y += rh / 2; x.fillStyle = "#cdd3c3"; x.fillRect(30, y, W - 60, 1);
   });
   y += 24;
-  sums.forEach(([k, v, mode]) => {
+  sums.forEach(([k, v, mode, dt]) => {
     if (mode === 2) { x.fillStyle = "#e3ae2b"; x.fillRect(400, y + 3, 380, rh - 6); }
     if (mode === 1) { x.fillStyle = "#0c3323"; x.fillRect(410, y, 360, 2); }
     const sz = mode === 2 ? "20px " : "17px ";
     T(t(k), 420, y + rh / 2, "left", (mode ? "700 " : "400 ") + sz + F);
+    if (dt) T(dt, 560, y + rh / 2, "left", "400 14px " + LT, "#52645c", true);
     T(rs(v), 770, y + rh / 2, "right", (mode ? "700 " : "400 ") + sz + LT, "#0c3323", true);
     y += rh;
   });
