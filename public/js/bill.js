@@ -19,7 +19,7 @@ addStrings({
   idate: ["Date", "تاریخ", "Tareekh"],
   amount: ["Amount", "رقم", "Raqam"],
   add: ["+ Add another item", "+ ایک اور مال شامل کریں", "+ Aur maal add karein"],
-  remove: ["Remove", "ہٹائیں", "Hatayein"],
+  remove: ["Clear", "کلیئر", "Clear"],
   freight: ["Freight", "کرایہ", "Kiraya"],
   prev: ["Previous balance", "سابقہ بقایا", "Sabiqa baqaya"],
   paid: ["Received", "وصول", "Wasool"],

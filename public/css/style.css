@@ -136,7 +136,7 @@ html[lang=ur] .seg button{font-family:var(--urdu)}
 .app[data-view=preview] #entry{display:none}
 .item{background:var(--card);border:1.5px solid var(--line);border-inline-start:6px solid var(--maize);border-radius:var(--r);padding:12px 12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .item .full{grid-column:1/-1}
-.item .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item .head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .item .no{font:900 1.15rem var(--display);color:var(--muted);letter-spacing:.06em;direction:ltr}
 .item .x{background:none;border:1.5px solid var(--line);border-radius:8px;color:var(--stamp);font:700 .85rem var(--body);min-height:36px;padding:4px 12px;cursor:pointer}
 html[lang=ur] .item .x{font-family:var(--urdu)}
