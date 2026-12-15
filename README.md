@@ -43,3 +43,6 @@ Formulas are published from the Feed Balancing page while logged in to /admin.
 ## SEO notes
 sitemap.xml, robots.txt, llms.txt, canonical + OG tags, JSON-LD (LocalBusiness, FAQ, ItemList, breadcrumbs), product list prerendered in HTML, security headers (HSTS) in vercel.json. /bill and /admin are noindex on purpose.
 Search Console: add https://abtrader.pk as a property, verify via the DNS TXT record (GoDaddy), then submit https://abtrader.pk/sitemap.xml. Set www to redirect to abtrader.pk in Vercel > Domains.
+
+## Keep-alive (stops free Supabase pausing)
+`vercel.json` runs `/api/keepalive` once a day (03:17 UTC). Set `SUPABASE_URL`, `SUPABASE_ANON_KEY` and, best, `SUPABASE_TABLE` (any table) in Vercel. Optional `CRON_SECRET` blocks anyone else from calling it.
