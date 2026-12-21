@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Interactive 3D Maize (Makai) | AB Trader</title>
-<meta name="description" content="Explore interactive 3D Maize (Makai): rotate, peel husks, pop kernels, and switch between whole cob, shelled grain, cracked dalya, and ground maize powder. AB Trader, Karachi.">
+<title>Interactive 3D Farm to Bori — Maize, Wheat &amp; Feed | AB Trader</title>
+<meta name="description" content="Interactive 3D farm-to-bori experience: explore Maize (Makai), Wheat (Gandum), Mustard (Sarso), and Soybean fields, tap to drop grains, grind in the chakki machine, and pack into an AB Trader bori.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0c3323">
 <link rel="canonical" href="https://abtrader.pk/3d">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AB Trader">
-<meta property="og:title" content="Interactive 3D Maize (Makai) | AB Trader">
-<meta property="og:description" content="Interactive 3D Maize (Makai) viewer — peel husks, click kernels, and explore whole, cracked, and ground maize.">
+<meta property="og:title" content="Interactive 3D Farm to Bori | AB Trader">
+<meta property="og:description" content="Tap the crop field, drop grains, grind in the machine, and pack into an AB Trader bori in 3D.">
 <meta property="og:url" content="https://abtrader.pk/3d">
 <meta property="og:image" content="https://abtrader.pk/img/logo-og.jpg">
 <script>document.documentElement.classList.add("js")</script>
@@ -24,31 +24,43 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/site.css">
 <style>
-.m3d-wrap{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start;margin-top:18px}
-@media(max-width:900px){.m3d-wrap{grid-template-columns:1fr}}
-.m3d-stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:radial-gradient(circle at 50% 35%,#1a5940 0%,#0c3323 65%,#071f15 100%);min-height:520px;height:66vh;max-height:680px;box-shadow:0 18px 40px rgba(12,51,35,.22)}
-@media(max-width:600px){.m3d-stage{min-height:420px;height:56vh}}
-#canvas3d{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#canvas3d:active{cursor:grabbing}
-.m3d-hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;z-index:3}
-.m3d-badge{background:rgba(12,51,35,.78);backdrop-filter:blur(8px);color:var(--paper);border:1px solid rgba(227,174,43,.45);border-radius:10px;padding:7px 12px;font-size:.82rem;line-height:1.35;pointer-events:auto}
+.m3d-topbars{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px}
+.m3d-crops,.m3d-stages{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.m3d-crops::-webkit-scrollbar,.m3d-stages::-webkit-scrollbar{display:none}
+.m3d-pill{font:700 .88rem var(--body);white-space:nowrap;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.m3d-pill:hover{border-color:var(--ink)}
+.m3d-pill[aria-pressed=true]{background:var(--ink);color:var(--maize);border-color:var(--ink)}
+.m3d-stage-btn{font:600 .84rem var(--body);white-space:nowrap;min-height:40px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.m3d-stage-btn[aria-pressed=true]{background:var(--maize);color:var(--ink);border-color:var(--ink);font-weight:700}
+
+.m3d-wrap{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start;margin-top:12px}
+@media(max-width:920px){.m3d-wrap{grid-template-columns:1fr}}
+
+.m3d-stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:radial-gradient(circle at 50% 35%,#1a5940 0%,#0c3323 65%,#071f15 100%);min-height:460px;height:64vh;max-height:660px;box-shadow:0 18px 40px rgba(12,51,35,.22)}
+@media(max-width:640px){.m3d-stage{min-height:390px;height:58vh;border-radius:14px}}
+#canvas3d{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+
+.m3d-hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:3}
+.m3d-badge{background:rgba(12,51,35,.82);backdrop-filter:blur(8px);color:var(--paper);border:1px solid rgba(227,174,43,.45);border-radius:10px;padding:7px 11px;font-size:.82rem;line-height:1.35;pointer-events:auto;max-width:72%}
 .m3d-badge b{color:var(--maize)}
-.m3d-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(12,51,35,.82);backdrop-filter:blur(8px);color:var(--paper);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:.8rem;white-space:nowrap;pointer-events:none;z-index:3}
-.m3d-panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:16px}
-.m3d-sec h2{font-size:1.1rem;margin-bottom:8px;color:var(--ink)}
-.m3d-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.m3d-mode{font:600 .86rem var(--body);padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:center;transition:all .15s}
-.m3d-mode:hover{border-color:var(--ink)}
-.m3d-mode[aria-pressed=true]{background:var(--ink);color:var(--maize);border-color:var(--ink)}
+
+.m3d-bottom-hud{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none;z-index:3}
+.m3d-hint{background:rgba(12,51,35,.82);backdrop-filter:blur(8px);color:var(--paper);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m3d-next-btn{pointer-events:auto;font:700 .88rem var(--body);background:var(--maize);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:9px 16px;min-height:42px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.32);animation:m3dPulse 1.8s infinite}
+@keyframes m3dPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media(max-width:640px){.m3d-hint{display:none}.m3d-bottom-hud{justify-content:flex-end}}
+
+.m3d-panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.m3d-sec h2{font-size:1.05rem;margin-bottom:8px;color:var(--ink)}
 .m3d-ctrl{display:flex;flex-direction:column;gap:10px}
-.m3d-range{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}
-.m3d-range input[type=range]{width:100%;accent-color:var(--maize);cursor:pointer}
+.m3d-range{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600}
+.m3d-range input[type=range]{width:100%;accent-color:var(--maize);cursor:pointer;min-height:28px}
 .m3d-btns{display:flex;flex-wrap:wrap;gap:8px}
-.m3d-btns .btn{min-height:40px;padding:7px 12px;font-size:.86rem;flex:1 1 auto}
+.m3d-btns .btn{min-height:42px;padding:8px 12px;font-size:.86rem;flex:1 1 auto}
 .m3d-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .m3d-stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.m3d-stat small{display:block;font-size:.74rem;color:var(--muted)}
-.m3d-stat strong{font-size:1.02rem;color:var(--ink)}
+.m3d-stat small{display:block;font-size:.73rem;color:var(--muted)}
+.m3d-stat strong{font-size:1rem;color:var(--ink)}
 .m3d-err{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--paper);z-index:4}
 </style>
 <script type="importmap">
@@ -62,54 +74,58 @@
 </head>
 <body class="pub">
 <header class="top" id="top"></header>
-<div class="pagehead"><div class="wrap"><h1 data-t="m3d_h">Interactive 3D Maize</h1><p data-t="m3d_p">Rotate, peel the husks, tap kernels, and inspect whole, cracked, and ground maize.</p></div></div>
+<div class="pagehead"><div class="wrap"><h1 data-t="m3d_h">3D Farm to Bori</h1><p data-t="m3d_p">Tap a plant in the field, drop grains, grind in the machine, and pack into an AB Trader bori.</p></div></div>
 <main class="wrap pg" id="main">
+  <div class="m3d-topbars">
+    <div class="m3d-crops" role="group" aria-label="Select crop">
+      <button type="button" class="m3d-pill" data-crop="makai" aria-pressed="true">🌽 <span data-t="crop_makai">Maize (Makai)</span></button>
+      <button type="button" class="m3d-pill" data-crop="gandum" aria-pressed="false">🌾 <span data-t="crop_gandum">Wheat (Gandum)</span></button>
+      <button type="button" class="m3d-pill" data-crop="sarso" aria-pressed="false">🌼 <span data-t="crop_sarso">Mustard (Sarso)</span></button>
+      <button type="button" class="m3d-pill" data-crop="soybean" aria-pressed="false">🫘 <span data-t="crop_soy">Soybean</span></button>
+    </div>
+    <div class="m3d-stages" role="group" aria-label="Process stage">
+      <button type="button" class="m3d-stage-btn" data-stage="fasal" aria-pressed="true">1. <span data-t="st_fasal">Fasal</span></button>
+      <button type="button" class="m3d-stage-btn" data-stage="harvest" aria-pressed="false">2. <span data-t="st_harvest">Drop Grains</span></button>
+      <button type="button" class="m3d-stage-btn" data-stage="grind" aria-pressed="false">3. <span data-t="st_grind">Grind Machine</span></button>
+      <button type="button" class="m3d-stage-btn" data-stage="pack" aria-pressed="false">4. <span data-t="st_pack">AB Trader Bori</span></button>
+    </div>
+  </div>
+
   <div class="m3d-wrap">
-    <section class="m3d-stage" aria-label="3D Maize Viewer">
+    <section class="m3d-stage" aria-label="Interactive 3D Farm Viewer">
       <div class="m3d-hud">
-        <div class="m3d-badge" id="hud-info"><b data-t="m3d_stage_cob">Whole Maize Cob</b> · <span id="hud-sub" data-t="m3d_tap_hint">Tap kernels to pop</span></div>
-        <div class="m3d-badge" id="hud-pop" hidden><b id="pop-count">0</b> <span data-t="m3d_popped">kernels popped</span></div>
+        <div class="m3d-badge"><b id="hud-title">Fasal View</b> · <span id="hud-desc">Tap any stalk to zoom in</span></div>
+        <div class="m3d-badge" id="hud-counter" hidden><b id="drop-count">0</b>/<b id="drop-goal">10</b> <span data-t="m3d_fallen">fallen</span></div>
       </div>
       <canvas id="canvas3d"></canvas>
-      <div class="m3d-hint" data-t="m3d_controls">Drag to rotate · Scroll to zoom · Click maize to interact</div>
-      <div class="m3d-err" id="webgl-err" hidden><div><h2 data-t="m3d_err_h">3D view unavailable</h2><p data-t="m3d_err_p">Please enable WebGL or check your internet connection to load the 3D viewer.</p></div></div>
+      <div class="m3d-bottom-hud">
+        <div class="m3d-hint" id="hud-hint" data-t="m3d_controls">Drag to rotate · Pinch/Scroll to zoom · Tap 3D objects to interact</div>
+        <button type="button" class="m3d-next-btn" id="btn-next" hidden>Next Step →</button>
+      </div>
+      <div class="m3d-err" id="webgl-err" hidden><div><h2 data-t="m3d_err_h">3D view unavailable</h2><p data-t="m3d_err_p">Please enable WebGL or check your internet connection.</p></div></div>
     </section>
 
     <aside class="m3d-panel">
-      <div class="m3d-sec">
-        <h2 data-t="m3d_form">Maize Form</h2>
-        <div class="m3d-modes" role="group" aria-label="Maize form">
-          <button type="button" class="m3d-mode" data-mode="cob" aria-pressed="true" data-t="m3d_m_cob">Whole Cob</button>
-          <button type="button" class="m3d-mode" data-mode="grain" aria-pressed="false" data-t="m3d_m_grain">Shelled Grain</button>
-          <button type="button" class="m3d-mode" data-mode="dalya" aria-pressed="false" data-t="m3d_m_dalya">Cracked (Dalya)</button>
-          <button type="button" class="m3d-mode" data-mode="powder" aria-pressed="false" data-t="m3d_m_powder">Ground Powder</button>
-        </div>
-      </div>
-
       <div class="m3d-sec m3d-ctrl">
         <h2 data-t="m3d_interact">Controls</h2>
-        <label class="m3d-range">
-          <span><span data-t="m3d_peel">Peel Husk</span>: <span id="peel-val">35%</span></span>
-          <input id="peel" type="range" min="0" max="100" value="35">
-        </label>
-        <label class="m3d-range">
-          <span><span data-t="m3d_explode">Explode Layers</span>: <span id="explode-val">0%</span></span>
-          <input id="explode" type="range" min="0" max="100" value="0">
+        <label class="m3d-range" id="peel-wrap">
+          <span><span data-t="m3d_peel">Open Husk / Pod</span>: <span id="peel-val">40%</span></span>
+          <input id="peel" type="range" min="0" max="100" value="40">
         </label>
         <div class="m3d-btns">
-          <button type="button" class="btn sm" id="btn-spin" aria-pressed="true" data-t="m3d_spin">Auto Rotate</button>
-          <button type="button" class="btn sm line" id="btn-ripple" data-t="m3d_ripple">Ripple Wave</button>
-          <button type="button" class="btn sm line" id="btn-reset" data-t="m3d_reset">Reset View</button>
+          <button type="button" class="btn sm" id="btn-action" data-t="m3d_tap_act">Tap / Drop</button>
+          <button type="button" class="btn sm line" id="btn-spin" aria-pressed="true" data-t="m3d_spin">Auto Rotate</button>
+          <button type="button" class="btn sm line" id="btn-reset" data-t="m3d_reset">Reset</button>
         </div>
       </div>
 
       <div class="m3d-sec">
-        <h2 data-t="m3d_nutr">Maize Feed Profile</h2>
+        <h2 id="profile-title" data-t="m3d_nutr">Feed Profile</h2>
         <div class="m3d-stats">
-          <div class="m3d-stat"><small data-t="m3d_rate">Today's Rate</small><strong id="stat-rate">Rs 70 / kg</strong></div>
+          <div class="m3d-stat"><small data-t="m3d_rate">Today's Rate</small><strong id="stat-rate">—</strong></div>
           <div class="m3d-stat"><small data-t="m3d_bag">Standard Bag</small><strong id="stat-bag">40 kg</strong></div>
-          <div class="m3d-stat"><small>TDN (Energy)</small><strong id="stat-tdn">88%</strong></div>
-          <div class="m3d-stat"><small>Crude Protein</small><strong id="stat-cp">9%</strong></div>
+          <div class="m3d-stat"><small>TDN (Energy)</small><strong id="stat-tdn">—</strong></div>
+          <div class="m3d-stat"><small>Crude Protein</small><strong id="stat-cp">—</strong></div>
         </div>
       </div>
 
@@ -121,7 +137,7 @@
   </div>
 </main>
 <footer class="foot"><div class="wrap">
-  <nav class="footnav" aria-label="Footer"><a href="/" data-t="home">Home</a><a href="/products" data-t="n_products">Products</a><a href="/rates" data-t="n_rates">Today's Rates</a><a href="/lab-reports" data-t="n_lab">Lab Reports</a><a href="/formulas" data-t="n_formula">Formulas</a><a href="/balancing" data-t="n_balance">Feed Balancing</a><a href="/3d" data-t="n_3d">3D Maize</a><a href="/bill" data-t="n_bill">Bill Maker</a><a href="/#contact" data-t="n_contact">Contact</a></nav>
+  <nav class="footnav" aria-label="Footer"><a href="/" data-t="home">Home</a><a href="/products" data-t="n_products">Products</a><a href="/rates" data-t="n_rates">Today's Rates</a><a href="/lab-reports" data-t="n_lab">Lab Reports</a><a href="/formulas" data-t="n_formula">Formulas</a><a href="/balancing" data-t="n_balance">Feed Balancing</a><a href="/3d" data-t="n_3d">3D Farm</a><a href="/bill" data-t="n_bill">Bill Maker</a><a href="/#contact" data-t="n_contact">Contact</a></nav>
   <p>© AB Trader · <span data-t="tagline">Livestock &amp; Dairy Feed Raw Material Supplier</span> · Bhains Colony, Road No. 6, Karachi · <a href="/admin" data-t="h_admin">Admin</a></p>
 </div></footer>
 <script type="module" src="/js/3d.js"></script>

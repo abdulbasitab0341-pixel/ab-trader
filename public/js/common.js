@@ -66,6 +66,7 @@ addStrings({
   n_lab: ["Lab Reports", "لیب رپورٹس", "Lab Reports"],
   n_formula: ["Formulas", "فارمولے", "Formulas"],
   n_balance: ["Feed Balancing", "فیڈ بیلنسنگ", "Feed Balancing"],
+  n_3d: ["3D Farm", "تھری ڈی فارم", "3D Farm"],
   n_bill: ["Bill Maker", "بل میکر", "Bill Maker"],
   n_contact: ["Contact", "رابطہ", "Rabta"],
   n_order: ["Order now", "آرڈر کریں", "Order karein"],
@@ -93,7 +94,7 @@ export const catName = (id) => { const c = CATEGORIES.find((x) => x.id === id); 
 export const catDesc = (id) => { const c = CATEGORIES.find((x) => x.id === id); return c ? c.d[lang] || c.d.en : ""; };
 
 /* ---------- shared header: <header class="top" id="top"> ---------- */
-const NAV = [["/products", "n_products"], ["/rates", "n_rates"], ["/lab-reports", "n_lab"], ["/formulas", "n_formula"], ["/balancing", "n_balance"]];
+const NAV = [["/products", "n_products"], ["/rates", "n_rates"], ["/lab-reports", "n_lab"], ["/formulas", "n_formula"], ["/balancing", "n_balance"], ["/3d", "n_3d"]];
 export function mountHeader() {
   const h = document.getElementById("top");
   if (!h) return;
