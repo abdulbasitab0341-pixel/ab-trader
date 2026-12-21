@@ -94,7 +94,7 @@ export const catName = (id) => { const c = CATEGORIES.find((x) => x.id === id); 
 export const catDesc = (id) => { const c = CATEGORIES.find((x) => x.id === id); return c ? c.d[lang] || c.d.en : ""; };
 
 /* ---------- shared header: <header class="top" id="top"> ---------- */
-const NAV = [["/products", "n_products"], ["/rates", "n_rates"], ["/lab-reports", "n_lab"], ["/formulas", "n_formula"], ["/balancing", "n_balance"], ["/3d", "n_3d"]];
+const NAV = [["/products", "n_products"], ["/rates", "n_rates"], ["/lab-reports", "n_lab"], ["/formulas", "n_formula"], ["/balancing", "n_balance"]];
 export function mountHeader() {
   const h = document.getElementById("top");
   if (!h) return;
