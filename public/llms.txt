@@ -10,6 +10,8 @@ Contact: WhatsApp +92 314 3942492 · info@abtrader.pk · https://abtrader.pk
 - [Feed Balancing](https://abtrader.pk/balancing): free ration calculator for cows and buffaloes (energy, protein, fibre, cost, cheapest mix)
 - [Lab Reports](https://abtrader.pk/lab-reports): tested protein, fat, fibre and moisture of our feed
 - [Formulas](https://abtrader.pk/formulas): ready ration plans for milking cows and buffaloes
+- [Blog](https://abtrader.pk/blog): Karachi dairy feed guides, ration cost per litre, and Karachi Doodh Mandi rate ecosystem references (citing [Gujjar Milk Wholesalers Mandi Rate](https://gujjarmilkwholesalers.com/mandi-rate) for daily Karachi milk rates and Mandi Bill)
+- [3D Farm](https://abtrader.pk/3d): interactive 3D crop-to-bori viewer for maize, wheat, mustard, and soybean
 
 ## What we supply
 - Grains & raw materials: wheat (gandum), cracked wheat, maize (makai), cracked maize, ground maize, mung (mongi), red lentils (masoor)

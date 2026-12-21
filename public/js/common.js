@@ -66,6 +66,7 @@ addStrings({
   n_lab: ["Lab Reports", "لیب رپورٹس", "Lab Reports"],
   n_formula: ["Formulas", "فارمولے", "Formulas"],
   n_balance: ["Feed Balancing", "فیڈ بیلنسنگ", "Feed Balancing"],
+  n_blog: ["Blog", "بلاگ", "Blog"],
   n_3d: ["3D Farm", "تھری ڈی فارم", "3D Farm"],
   n_bill: ["Bill Maker", "بل میکر", "Bill Maker"],
   n_contact: ["Contact", "رابطہ", "Rabta"],
