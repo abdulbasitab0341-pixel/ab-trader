@@ -4,4 +4,16 @@ Disallow: /admin
 Disallow: /bill
 Disallow: /api/
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://abtrader.pk/sitemap.xml
