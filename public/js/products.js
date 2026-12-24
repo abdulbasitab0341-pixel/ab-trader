@@ -47,9 +47,12 @@ function qtyHTML(c) {
   const v = num(cart[c.id]);
   return `<div class="qty" data-id="${esc(c.id)}"><div class="stp"><button type="button" data-d="-1" aria-label="-">−</button><input type="number" min="0" step="any" inputmode="decimal" value="${v || ""}" placeholder="0" aria-label="${esc(itemName(c))} ${esc(t(unitKey(c)))}"><button type="button" data-d="1" aria-label="+">+</button></div><span class="u">${esc(t(unitKey(c)))}</span></div>`;
 }
-function card(c) {
+function picHTML(c) {
   const img = safeImg(c.img);
-  return `<article class="prod${num(cart[c.id]) > 0 ? " inorder" : ""}" data-card="${esc(c.id)}">${img ? `<img class="pic" src="${esc(img)}" width="640" height="400" alt="${esc((c.en || c.ro) + " (" + (c.ro || "") + ") supplied by AB Trader")}" loading="lazy" decoding="async">` : `<div class="pic ph" aria-hidden="true">${esc((c.ro || c.en || "AB").slice(0, 2).toUpperCase())}</div>`}
+  return img ? `<img class="pic" src="${esc(img)}" width="640" height="400" alt="${esc((c.en || c.ro) + " (" + (c.ro || "") + ") supplied by AB Trader")}" loading="lazy" decoding="async">` : `<div class="pic ph" aria-hidden="true">${esc((c.ro || c.en || "AB").slice(0, 2).toUpperCase())}</div>`;
+}
+function card(c) {
+  return `<article class="prod${num(cart[c.id]) > 0 ? " inorder" : ""}" data-card="${esc(c.id)}">${picHTML(c)}
     <h3>${esc(itemName(c))}</h3>
     <div class="names"><span>${esc([c.en, c.ro].filter((v, i, a) => v && a.indexOf(v) === i).join(" · "))}</span><span>${esc(c.ur)}</span></div>
     <div class="pills"><span class="pill ${c.mode === "bag" ? "" : "kg"}">${esc(unitLabel(c))}</span>${num(c.cp) ? `<span class="pill soft" title="${esc(t("typical"))}">${esc(t("protein"))} ${num(c.cp)}%</span>` : ""}</div>
@@ -156,5 +159,16 @@ onLang(() => { render(); if ($("#sheet").open) renderSheet(); });
 initLang();
 render();
 goHash();
-loadItems().then((j) => { items = j.items; render(); goHash(); });
+// The list first (small), then the uploaded photos, added without redrawing so typing is not interrupted.
+loadItems({ noimg: true }).then(async (j) => {
+  items = j.items; render(); goHash();
+  const full = await loadItems();
+  if (full.source === "offline") return;
+  items = full.items;
+  if (j.source === "offline") { render(); goHash(); return; }
+  items.forEach((c) => {
+    const ph = safeImg(c.img) && document.querySelector(`[data-card="${c.id}"] .ph`);
+    if (ph) ph.outerHTML = picHTML(c);
+  });
+});
 loadShop().then((s) => { shop = s; });

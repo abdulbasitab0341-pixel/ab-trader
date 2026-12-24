@@ -10,7 +10,8 @@ export default async function handler(req, res) {
         source,
         db: dbReady(),
         updated: await readRatesAt(),
-        items: lite ? items.map(({ img, ...rest }) => ({ ...rest, img: "" })) : items,
+        // noimg keeps the short /img/p/ paths and leaves out uploaded photos, which are large.
+        items: lite ? items.map((i) => (/^data:/.test(i.img || "") ? { ...i, img: "" } : i)) : items,
       });
     }
 

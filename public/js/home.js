@@ -28,7 +28,7 @@ addStrings({
   tl1: ["Feed Balancing", "فیڈ بیلنسنگ", "Feed Balancing"],
   tl1p: ["Check a ration and find the cheapest mix.", "راشن چیک کریں اور سب سے سستا مکس معلوم کریں۔", "Ration check karein aur sab se sasta mix maloom karein."],
   tl2: ["Lab Reports", "لیب رپورٹس", "Lab Reports"],
-  tl2p: ["Tested protein, fat, fibre and moisture.", "جانچا ہوا پروٹین، چکنائی، ریشہ اور نمی۔", "Jaancha hua protein, chikna'i, resha aur nami."],
+  tl2p: ["Protein, fat, fibre and dry matter values.", "پروٹین، چکنائی، ریشہ اور خشک مادے کی مقدار۔", "Protein, chikna'i, resha aur dry matter ki miqdaar."],
   tl3: ["Formulas", "فارمولے", "Formulas"],
   tl3p: ["Ready ration plans for cows and buffaloes.", "گائے بھینس کے لیے تیار راشن پلان۔", "Gaaye bhains ke liye tayyar ration plan."],
   tl4: ["Bill Maker", "بل میکر", "Bill Maker"],

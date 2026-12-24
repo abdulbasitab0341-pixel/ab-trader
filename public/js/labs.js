@@ -2,7 +2,7 @@ import { $, esc, num, addStrings, t, initLang, onLang, api, loadItems, loadList,
 
 addStrings({
   lr_h: ["Lab Reports", "لیب رپورٹس", "Lab Reports"],
-  lr_p: ["Tested values for our feed ingredients.", "ہمارے فیڈ مال کی لیبارٹری جانچ۔", "Hamare feed maal ki laboratory jaanch."],
+  lr_p: ["Lab and reference nutrient values for our feed ingredients.", "ہمارے فیڈ مال کی لیبارٹری اور حوالہ جاتی غذائی مقداریں۔", "Hamare feed maal ki laboratory aur reference values."],
   search: ["Search report…", "رپورٹ تلاش کریں…", "Report talash karein…"],
   l_dm: ["Dry matter", "خشک مادہ", "Dry matter"],
   l_cp: ["Protein", "پروٹین", "Protein"],
