@@ -49,7 +49,7 @@ export default `<!DOCTYPE html>
   <nav class="footnav" aria-label="Footer"><a href="/" data-t="home">Home</a><a href="/products" data-t="n_products">Products</a><a href="/rates" data-t="n_rates">Today's Rates</a><a href="/lab-reports" data-t="n_lab">Lab Reports</a><a href="/formulas" data-t="n_formula">Formulas</a><a href="/balancing" data-t="n_balance">Feed Balancing</a><a href="/blog" data-t="n_blog">Blog</a><a href="/3d" data-t="n_3d">3D Farm</a><a href="/bill" data-t="n_bill">Bill Maker</a><a href="/#contact" data-t="n_contact">Contact</a></nav>
   <p>© AB Trader · <span>Livestock &amp; Dairy Feed Raw Material Supplier</span> · Bhains Colony, Road No. 7, Karachi · <a href="/admin">Admin</a></p>
 </div></footer>
-<script type="module" src="/js/rates.js"></script>
+<script type="module" src="/js/rates.js?v=20261224"></script>
 </body>
 </html>
 `;
