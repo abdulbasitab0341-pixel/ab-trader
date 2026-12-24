@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compare home page designs | AB Trader</title><meta name="robots" content="noindex, nofollow">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#e6ebe7;color:#0d1b14}header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 20px;background:#04291b;color:#fff}h1{font-size:1.1rem;margin:0;margin-inline-end:auto}fieldset{border:0;margin:0;padding:0;display:flex}legend{position:absolute;clip-path:inset(50%)}label{cursor:pointer}label span{display:block;padding:9px 15px;border:1px solid #4d7a64}label:first-of-type span{border-radius:8px 0 0 8px}label:last-of-type span{border-radius:0 8px 8px 0}input{position:absolute;opacity:0}input:checked+span{background:#f2bd4a;color:#04291b;font-weight:700}input:focus-visible+span{outline:3px solid #fff}
+main{display:flex;justify-content:center;gap:24px;padding:20px;align-items:flex-start}figure{margin:0;flex:1 1 0;min-width:0}figcaption{display:flex;justify-content:space-between;font-weight:700;padding-bottom:8px}figcaption a{font-weight:500;color:#0b4a2e}.fr{position:relative;overflow:hidden;background:#fff;border-radius:8px}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}body.mobile figure{flex:0 1 390px}body.mobile .fr{border:8px solid #0d1b14;border-radius:30px}[hidden]{display:none!important}@media(max-width:640px){main{flex-direction:column;align-items:stretch;padding:12px}figure{flex:none!important;width:100%}h1{width:100%}}</style></head>
+<body><header><h1>Compare home page designs</h1>
+<fieldset><legend>Screen</legend><label><input type="radio" name="d" value="desktop" checked><span>Desktop</span></label><label><input type="radio" name="d" value="mobile"><span>Mobile</span></label></fieldset>
+<fieldset><legend>Design</legend><label><input type="radio" name="v" value="both" checked><span>Both</span></label><label><input type="radio" name="v" value="old"><span>Current</span></label><label><input type="radio" name="v" value="new"><span>New</span></label></fieldset></header>
+<main><figure id="old"><figcaption>Current design<a href="/" target="_blank">Open full page</a></figcaption><div class="fr"><iframe src="/" title="Current home page"></iframe></div></figure>
+<figure id="new"><figcaption>New design<a href="/home-new" target="_blank">Open full page</a></figcaption><div class="fr"><iframe src="/home-new" title="New home page"></iframe></div></figure></main>
+<script>
+const val=(n)=>document.querySelector('input[name='+n+']:checked').value;
+function fit(){const m=val("d")==="mobile",v=val("v");document.body.classList.toggle("mobile",m);
+for(const id of ["old","new"])document.getElementById(id).hidden=v!=="both"&&v!==id;
+for(const f of document.querySelectorAll("figure:not([hidden]) .fr")){f.style.height="";const w=f.clientWidth,W=m?390:1366,s=w/W,H=m?Math.min(844,Math.max(560,innerHeight-150)):Math.max(460,innerHeight-130),i=f.firstElementChild;f.style.height=H+(m?16:0)+"px";i.style.width=W+"px";i.style.height=H/s+"px";i.style.transform="scale("+s+")"}}
+addEventListener("resize",fit);document.querySelectorAll("input").forEach(i=>i.addEventListener("change",fit));fit();
+</script></body></html>
