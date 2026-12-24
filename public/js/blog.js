@@ -7,7 +7,6 @@ addStrings({
     "کراچی کے ڈیری فارمرز کے لیے رہنمائی — فیڈ ریٹ، راشن بیلنسنگ اور روزانہ دودھ منڈی ریٹ۔",
     "Karachi ke dairy farmers ke liye guides — feed rate, ration balancing aur rozana doodh mandi rate.",
   ],
-  bl_g_h: ["New feed guides", "نئی فیڈ گائیڈز", "Nayi Feed Guides"],
   bl_t1: ["Karachi Dairy Ecosystem", "کراچی ڈیری نیٹ ورک", "Karachi Dairy Ecosystem"],
   bl_t2: ["Ration & Margin", "راشن اور منافع", "Ration aur Munafa"],
   bl_t3: ["Feed Quality", "فیڈ کا معیار", "Feed Quality"],
