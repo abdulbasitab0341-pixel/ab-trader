@@ -52,7 +52,18 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/rates",
+      "destination": "/api/rates"
+    }
+  ],
   "redirects": [
+    {
+      "source": "/rates.html",
+      "destination": "/rates",
+      "permanent": true
+    },
     {
       "source": "/index",
       "destination": "/",

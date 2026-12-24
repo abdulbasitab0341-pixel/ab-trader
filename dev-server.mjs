@@ -32,6 +32,7 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   try {
     if (url.pathname.startsWith("/api/")) return await api(url.pathname.slice(5).replace(/[^a-z_]/g, ""), req, res, url);
+    if (url.pathname === "/rates") return await api("rates", req, res, url); // same as the rewrite in vercel.json
     let p = decodeURIComponent(url.pathname);
     if (p.endsWith("/")) p += "index.html";
     if (!path.extname(p)) p += ".html";

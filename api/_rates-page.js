@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+// The /rates page. api/rates.js fills in <!--STAMP--> and <!--RATES--> with the saved rates.
+export default `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -36,11 +37,11 @@
 </head>
 <body class="pub">
 <header class="top" id="top"></header>
-<div class="pagehead"><div class="wrap"><h1 data-t="rt_h">Today's Rates</h1><p data-t="rt_p">Daily cash and credit rates of feed raw material.</p><p class="stamp" id="stamp"></p></div></div>
+<div class="pagehead"><div class="wrap"><h1 data-t="rt_h">Today's Rates</h1><p data-t="rt_p">Daily cash and credit rates of feed raw material.</p><p class="stamp" id="stamp"><!--STAMP--></p></div></div>
 <main class="wrap pg" id="main">
 <div class="tools"><input id="q" type="search" data-ph="rt_search" autocomplete="off" aria-label="Search item"></div>
 <div class="ratebtns"><button type="button" class="btn sm" id="share-wa" data-t="rt_wa">Share on WhatsApp</button><button type="button" class="btn sm line" id="share-img" data-t="rt_img">Save as picture</button><button type="button" class="btn sm line" id="print" data-t="rt_print">Print</button></div>
-<div id="list"><noscript><p class="sub">Enable JavaScript for live daily rates, or ask on WhatsApp (+92 314 3942492).</p></noscript><table><thead><tr><th>Feed Item</th><th>Group</th><th>Unit / Bag</th></tr></thead><tbody><tr><td>Wheat (Gandum)</td><td>Grains</td><td>Per kg (40 kg bag)</td></tr><tr><td>Maize (Makai)</td><td>Grains</td><td>Per kg (40 kg bag)</td></tr><tr><td>Wheat Bran (Chokar)</td><td>By-Products</td><td>Per bori (34 kg)</td></tr><tr><td>NDF Pala / HDF Pala</td><td>Pala &amp; Feed</td><td>Per bori (48 kg)</td></tr><tr><td>SA Pala / Fazlani Atti</td><td>Pala &amp; Feed</td><td>Per bori (40 kg)</td></tr><tr><td>Soybean Meal &amp; Canola Meal</td><td>Protein Meals</td><td>Per kg (40 kg bag)</td></tr><tr><td>Mustard Oil Cake (Sarso Khal)</td><td>Protein Meals</td><td>Per kg (40 kg bag)</td></tr><tr><td>Maize Gluten 30% &amp; DCP</td><td>Supplements</td><td>Per kg</td></tr><tr><td>Rubber Dairy Cow Mat</td><td>Cow Mats</td><td>Per piece</td></tr></tbody></table></div>
+<div id="list"><!--RATES--></div>
 <p class="sub" data-t="rt_note">Rates change daily. Call or WhatsApp to confirm before ordering.</p>
 <p class="sub" style="margin-top:8px">Tracking dairy farm margins? Check today's Karachi Doodh Mandi rate &amp; Mandi Bill at <a href="https://gujjarmilkwholesalers.com/mandi-rate" target="_blank" rel="noopener"><strong>Gujjar Milk Wholesalers</strong></a>, or read our <a href="/blog"><strong>Dairy &amp; Feed Blog</strong></a>.</p>
 </main>
@@ -51,3 +52,4 @@
 <script type="module" src="/js/rates.js"></script>
 </body>
 </html>
+`;
