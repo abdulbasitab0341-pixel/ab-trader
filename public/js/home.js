@@ -88,6 +88,7 @@ addStrings({
   contact_p: ["Ask for today's rates and stock.", "آج کا ریٹ اور اسٹاک معلوم کریں۔", "Aaj ka rate aur stock poochein."],
   c_mail: ["Email", "ای میل", "Email"],
   c_addr: ["Address", "پتہ", "Pata"],
+  c_map: ["Open in Google Maps", "گوگل میپس پر دیکھیں", "Google Maps par dekhein"],
   c_web: ["Website", "ویب سائٹ", "Website"],
   call: ["Call", "کال کریں", "Call karein"],
 });
