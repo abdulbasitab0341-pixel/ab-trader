@@ -41,7 +41,7 @@ addStrings({
   fa3: ["Export", "ایکسپورٹ", "Export"],
   fa3p: ["Export supply available", "ایکسپورٹ سپلائی دستیاب", "Export supply dastiyab"],
   prod_h: ["What we supply", "ہم کیا سپلائی کرتے ہیں", "Hum kya supply karte hain"],
-  prod_p: ["35 products in 6 groups. Tap a group to see the items.", "6 گروپس میں 35 مصنوعات۔ دیکھنے کے لیے گروپ پر ٹیپ کریں۔", "6 groups mein 35 products. Dekhne ke liye group par tap karein."],
+  prod_p: ["45 products in 6 groups. Tap a group to see the items.", "6 گروپس میں 45 مصنوعات۔ دیکھنے کے لیے گروپ پر ٹیپ کریں۔", "6 groups mein 45 products. Dekhne ke liye group par tap karein."],
   sv_h: ["Our services", "ہماری خدمات", "Hamari khidmaat"],
   sv1: ["Animal feed raw materials supply", "جانوروں کی خوراک کا خام مال", "Janwaron ki khurak ka kham maal"],
   sv2: ["Customized cattle and buffalo feed formulation", "گائے بھینس کے لیے حسبِ ضرورت فیڈ فارمولا", "Gaaye bhains ke liye hasb-e-zaroorat feed formula"],
