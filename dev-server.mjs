@@ -33,6 +33,8 @@ http.createServer(async (req, res) => {
   try {
     if (url.pathname.startsWith("/api/")) return await api(url.pathname.slice(5).replace(/[^a-z_]/g, ""), req, res, url);
     if (url.pathname === "/rates") return await api("rates", req, res, url); // same as the rewrite in vercel.json
+    const prod = url.pathname.match(/^\/products\/([a-z0-9-]+)$/);
+    if (prod) { url.searchParams.set("id", prod[1]); return await api("product", req, res, url); }
     let p = decodeURIComponent(url.pathname);
     if (p.endsWith("/")) p += "index.html";
     if (!path.extname(p)) p += ".html";

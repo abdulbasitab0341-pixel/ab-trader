@@ -65,6 +65,10 @@
     {
       "source": "/rates",
       "destination": "/api/rates"
+    },
+    {
+      "source": "/products/:id",
+      "destination": "/api/product?id=:id"
     }
   ],
   "redirects": [

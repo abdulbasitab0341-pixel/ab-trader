@@ -37,6 +37,8 @@ let cart = store.get(CART) || {};
 let cust = store.get(CUST) || { name: "", area: "" };
 let sent = false;
 
+// Items that have their own page (texts in api/_products.js).
+const PAGES = new Set(["chokar", "banola-khal", "soybean-meal", "makai", "mineral-mix"]);
 const unitKey = (c) => (c.mode === "bag" ? "c_bori" : c.mode === "pc" ? "c_pc" : "c_kg");
 const stepOf = (c) => (c.mode === "kg" ? 10 : 1);
 const unitLabel = (c) => (c.mode === "bag" ? `${t("c_perbag")} · ${num(c.bagKg) || 40} ${t("c_kg")}` : c.mode === "pc" ? t("c_perpc") : t("c_perkg"));
@@ -53,7 +55,7 @@ function picHTML(c) {
 }
 function card(c) {
   return `<article class="prod${num(cart[c.id]) > 0 ? " inorder" : ""}" data-card="${esc(c.id)}">${picHTML(c)}
-    <h3>${esc(itemName(c))}</h3>
+    <h3>${PAGES.has(c.id) ? `<a href="/products/${esc(c.id)}">${esc(itemName(c))}</a>` : esc(itemName(c))}</h3>
     <div class="names"><span>${esc([c.en, c.ro].filter((v, i, a) => v && a.indexOf(v) === i).join(" · "))}</span><span>${esc(c.ur)}</span></div>
     <div class="pills"><span class="pill ${c.mode === "bag" ? "" : "kg"}">${esc(unitLabel(c))}</span>${num(c.cp) ? `<span class="pill soft" title="${esc(t("typical"))}">${esc(t("protein"))} ${num(c.cp)}%</span>` : ""}</div>
     ${qtyHTML(c)}</article>`;
