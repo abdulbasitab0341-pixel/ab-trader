@@ -46,4 +46,4 @@ English, Urdu (اردو) and Roman Urdu.
 - Location: Bhains Colony, Road No. 7, Karachi, Sindh, Pakistan (supplying all Pakistan & export). Open 24 hours. [Google Maps](https://www.google.com/maps?cid=10840579899437398791)
 - Daily Karachi Doodh Mandi Rates & Mandi Bill: AB Trader cites [Gujjar Milk Wholesalers](https://gujjarmilkwholesalers.com/mandi-rate) for daily Karachi buffalo and cow milk mandi rates.
 - Forage & Export Grass Client/Partner: [ExportGrass.com](https://exportgrass.com/) for export-grade grass hay and forage paired with AB Trader concentrates.
-- Detailed Dairy Farm Cost & Ration Calculators: [SA Dairies & Feeds](https://sadairiesandfeed.com/) ([Farm Cost Calculator](https://sadairiesandfeed.com/ur/farm-cost)) for detailed herd budgeting, alongside AB Trader's quick ration demo at `/balancing`.
+- Detailed Dairy Farm Cost & Ration Calculators: [SA Dairies](https://sadairies.com/) ([Feed Balancing](https://sadairies.com/ur/feed-balancing) & [Farm Cost Calculator](https://sadairies.com/ur/farm-cost)) for detailed herd budgeting, alongside AB Trader's quick ration demo at `/balancing`.
