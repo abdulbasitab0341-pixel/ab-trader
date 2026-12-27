@@ -19,9 +19,9 @@ addStrings({
   bl_p5_h: ["Bhains Colony Karachi Feed Buying Checklist: Weight, Moisture & Lab Reports", "بھینس کالونی کراچی فیڈ خریداری چیک لسٹ", "Bhains Colony Karachi Feed Buying Checklist"],
   eco_h: ["Karachi Dairy & Export Ecosystem Partners", "کراچی ڈیری اور ایکسپورٹ پارٹنرز", "Karachi Dairy aur Export Partners"],
   eco_p: [
-    "Check daily Karachi Doodh Mandi rates & Mandi Bill at Gujjar Milk Wholesalers, or explore export-grade forage & grass supply at ExportGrass.com.",
-    "روزانہ کراچی دودھ منڈی ریٹ کے لیے گجر ملک ہول سیلرز اور ایکسپورٹ گھاس و چارہ کے لیے ExportGrass.com وزٹ کریں۔",
-    "Rozana Karachi Doodh Mandi rate ke liye Gujjar Milk Wholesalers aur export grass ke liye ExportGrass.com visit karein.",
+    "Check daily Karachi Doodh Mandi rates at Gujjar Milk Wholesalers, detailed farm cost calculators at SA Dairies & Feeds, or export-grade forage at ExportGrass.com.",
+    "روزانہ کراچی دودھ منڈی ریٹ کے لیے گجر ملک ہول سیلرز، تفصیلی فارم کاسٹ کیلکولیٹر کے لیے ایس اے ڈیریز اور ایکسپورٹ گھاس کے لیے ExportGrass.com وزٹ کریں۔",
+    "Rozana Karachi Doodh Mandi rate ke liye Gujjar Milk Wholesalers, detailed farm cost calculator ke liye SA Dairies & Feeds aur export grass ke liye ExportGrass.com visit karein.",
   ],
   eco_btn: ["Check Mandi Rate →", "منڈی ریٹ دیکھیں →", "Mandi Rate Dekhein →"],
   tagline: ["Livestock & Dairy Feed Raw Material Supplier", "مویشی اور ڈیری فیڈ خام مال سپلائر", "Maveshi aur Dairy Feed Raw Material Supplier"],
